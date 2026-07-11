@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ofelia 歐菲 | 音樂連結</title>
+<style>
+  :root{
+    --bg-top:#faf7f2;
+    --bg-bottom:#f0ebe3;
+    --card:#ffffff;
+    --text:#2b2622;
+    --muted:#8c8378;
+    --accent:#c9a35e;
+    --border:#e9e3d8;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:-apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Helvetica Neue", Arial, sans-serif;
+    background:linear-gradient(180deg,var(--bg-top),var(--bg-bottom));
+    display:flex;
+    justify-content:center;
+    padding:56px 20px 40px;
+    color:var(--text);
+    position:relative;
+  }
+  /* 背景照片：把你的日落/風景照存成 bg.jpg 放在跟這個 html 同一個資料夾即可自動套用 */
+  .bg{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    overflow:hidden;
+  }
+  .bg img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+  .bg::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg, rgba(250,247,242,0.25), rgba(240,235,227,0.45));
+  }
+  .card{
+    width:100%;
+    max-width:420px;
+    text-align:center;
+    position:relative;
+    z-index:1;
+  }
+  .avatar{
+    width:132px;
+    height:132px;
+    border-radius:50%;
+    margin:0 auto 20px;
+    background:linear-gradient(135deg,#e8ddc8,#d8c9a8);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:44px;
+    font-weight:600;
+    color:#7a6a45;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    overflow:hidden;
+  }
+  .avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+  h1{
+    font-size:22px;
+    font-weight:700;
+    margin:0 0 6px;
+    letter-spacing:0.5px;
+    color:#ffffff;
+    text-shadow:0 1px 6px rgba(0,0,0,0.15);
+  }
+  .bio{
+    color:#ffffff;
+    font-size:14px;
+    margin:0 0 28px;
+    line-height:1.7;
+    text-align:left;
+    text-shadow:0 1px 6px rgba(0,0,0,0.15);
+  }
+  .bio p{
+    margin:0 0 12px;
+  }
+  .bio a{
+    color:#ffffff;
+    font-weight:700;
+    text-decoration:underline;
+  }
+  .shows{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .shows li{
+    padding:8px 0 8px 18px;
+    border-top:1px solid var(--border);
+    position:relative;
+    font-size:14px;
+  }
+  .shows li::before{
+    content:"♪";
+    position:absolute;
+    left:0;
+    color:var(--accent);
+  }
+  .links{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .link-btn{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:16px 20px;
+    text-decoration:none;
+    color:var(--text);
+    font-weight:600;
+    font-size:15px;
+    transition:transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    box-shadow:0 2px 8px rgba(0,0,0,0.03);
+  }
+  .link-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    border-color:var(--accent);
+  }
+  .icon{
+    width:32px;
+    height:32px;
+    border-radius:8px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .icon svg{width:20px;height:20px;}
+  .spotify .icon{background:#1ed760;}
+  .youtube .icon{background:#ff0000;}
+  .apple .icon{background:linear-gradient(135deg,#fa5b7b,#fc3c44);}
+  .kkbox .icon{background:#3ec6f0;}
+  .streetvoice .icon{background:#fa5457;}
+  .label{flex:1;text-align:left;display:flex;flex-direction:column;gap:2px;}
+  .sublabel{font-size:11.5px;font-weight:400;color:var(--muted);}
+  .no-icon .label{padding-left:2px;}
+  .footer{
+    margin-top:36px;
+    font-size:12px;
+    color:#ffffff;
+    text-shadow:0 1px 6px rgba(0,0,0,0.15);
+  }
+</style>
+</head>
+<body>
+  <div class="bg">
+    <img src="bg.jpg" alt="" onerror="this.style.display='none'">
+  </div>
+  <div class="card">
+    <div class="avatar">
+      <!-- 換成你的封面照/大頭照：把下面這行的 src 換成你的圖片檔名，例如 src="cover.jpg" -->
+      <img src="cover.jpg" alt="Ofelia 歐菲" onerror="this.parentElement.textContent='歐'">
+    </div>
+    <h1>Ofelia 歐菲</h1>
+    <div class="bio">
+      <p>你好呀，我是 Ofelia 歐菲。</p>
+      <p>高雄人，是從台北離職回南部做音樂的雙魚座（很浪漫吧），很高興因為音樂或是演算法與你相遇了！</p>
+      <p>2026 正式進入製作階段，陸續會有更多作品上串流，目前有先上一首 demo 叫「我願做你的海」，如果想先聽其他作品，可以去 <a href="https://streetvoice.com/OfeliaYang/" target="_blank" rel="noopener">StreetVoice</a> 唷！</p>
+      <p>雖然你們的支持就是我的動力，但寫歌創作這件事，我想就算沒有你們，我也會持續做下去的，創作真的讓我很快樂也很療癒 🥺 謝謝你們願意陪我走這趟～</p>
+    </div>
+
+    <div class="links">
+      <a class="link-btn streetvoice" href="https://streetvoice.com/OfeliaYang/" target="_blank" rel="noopener">
+        <span class="icon">
+          <svg viewBox="0 0 24 24"><text x="12" y="17.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="12.5" fill="white" transform="skewX(-6)">SV</text></svg>
+        </span>
+        <span class="label">
+          StreetVoice
+          <span class="sublabel">有比較多半成品作品</span>
+        </span>
+      </a>
+
+      <a class="link-btn spotify" href="https://open.spotify.com/artist/7FYnDuJsLEbnHOX56mh6Zr" target="_blank" rel="noopener">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.68-6.3-2.04-10.44-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.36.18.42.66.18 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-1.02-.12-1.14-.6-.12-.48.12-1.02.6-1.2 4.38-1.32 9.78-.66 13.5 1.62.36.24.54.84.24 1.26zm.12-3.42c-3.84-2.28-10.2-2.52-13.86-1.38-.6.18-1.2-.18-1.32-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.36 1.5-.24.48-.96.66-1.62.36z"/></svg>
+        </span>
+        <span class="label">Spotify</span>
+      </a>
+
+      <a class="link-btn apple" href="https://music.apple.com/tw/artist/ofelia-%E6%AD%90%E8%8F%B2/6785455723" target="_blank" rel="noopener">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+        </span>
+        <span class="label">Apple Music</span>
+      </a>
+
+      <a class="link-btn youtube" href="https://www.youtube.com/@YangOfelia" target="_blank" rel="noopener">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2s-.23-1.64-.94-2.36c-.9-.95-1.9-.95-2.36-1.01C16.9 2.5 12 2.5 12 2.5h-.01s-4.9 0-8.2.33c-.46.06-1.46.06-2.36 1.01C.72 4.56.5 6.2.5 6.2S.26 8.13.26 10.06v1.87c0 1.93.24 3.86.24 3.86s.23 1.64.93 2.36c.9.95 2.08.92 2.6 1.02 1.9.18 8 .24 8 .24s4.9-.01 8.2-.33c.46-.06 1.46-.06 2.36-1.01.71-.72.94-2.36.94-2.36s.24-1.93.24-3.86v-1.87c0-1.93-.24-3.86-.24-3.86zM9.55 14.6V7.4l6.34 3.6-6.34 3.6z"/></svg>
+        </span>
+        <span class="label">YouTube Music</span>
+      </a>
+
+      <a class="link-btn kkbox" href="https://www.kkbox.com/tw/tc/artist/4k8bFiwqN3_1J2YmBx" target="_blank" rel="noopener">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none"><polygon points="12,2.3 20,7.15 20,16.85 12,21.7 4,16.85 4,7.15" stroke="white" stroke-width="1.5"/><text x="12" y="16.8" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="11.5" fill="white">K</text></svg>
+        </span>
+        <span class="label">KKBOX</span>
+      </a>
+    </div>
+
+    <p class="footer">© Ofelia 歐菲</p>
+  </div>
+</body>
+</html>
